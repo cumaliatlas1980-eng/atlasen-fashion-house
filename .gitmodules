@@ -1,0 +1,15 @@
+[submodule "legacy/Atlasen1"]
+	path = legacy/Atlasen1
+	url = https://github.com/cumaliatlas1980-eng/Atlasen1.git
+[ submodule "legacy/Atlasen" ]
+	path = legacy/Atlasen
+	url = https://github.com/cumaliatlas1980-eng/Atlasen.git
+[submodule "legacy/Deneme-site"]
+	path = legacy/Deneme-site
+	url = https://github.com/cumaliatlas1980-eng/Deneme-site.git
+[submodule "legacy/Heyareak"]
+	path = legacy/Heyareak
+	url = https://github.com/cumaliatlas1980-eng/Heyareak.git
+[submodule "legacy/Deneme"]
+	path = legacy/Deneme
+	url = https://github.com/cumaliatlas1980-eng/Deneme.git
