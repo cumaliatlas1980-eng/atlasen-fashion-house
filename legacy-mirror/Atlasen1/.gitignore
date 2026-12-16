@@ -1,0 +1,16 @@
+node_modules/
+.pnpm-store/
+.next/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.turbo/
+
+.test-dist/
+
+# Local integration credentials must never enter Git history.
+SETUP-KIT/private-config/.env
+SETUP-KIT/private-config/.env.*
+!SETUP-KIT/private-config/.env.example
