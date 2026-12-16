@@ -79,9 +79,44 @@ export async function POST(request: NextRequest) {
   if (length > 24000) return NextResponse.json({ error: "Başvuru verisi çok büyük." }, { status: 413 });
   if (!allowRate(request)) return NextResponse.json({ error: "Çok fazla başvuru denemesi. Bir süre sonra tekrar dene." }, { status: 429 });
 
+  const contentType = request.headers.get("content-type")?.toLowerCase() || "";
+  if (!contentType.startsWith("application/json")) {
+    return NextResponse.json({ error: "Başvuru JSON formatında gönderilmeli." }, { status: 415 });
+  }
+
   let body: Input;
-  try { body = await request.json() as Input; }
-  catch { return NextResponse.json({ error: "Geçersiz başvuru verisi." }, { status: 400 }); }
+  try {
+    const reader = request.body?.getReader();
+    if (!reader) throw new Error("Missing request body.");
+    const chunks: Uint8Array[] = [];
+    let totalBytes = 0;
+    while (true) {
+      const part = await reader.read();
+      if (part.done) break;
+      totalBytes += part.value.byteLength;
+      if (totalBytes > 24000) {
+        await reader.cancel();
+        throw new RangeError("Request body too large.");
+      }
+      chunks.push(part.value);
+    }
+    const bytes = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    const parsed: unknown = JSON.parse(new TextDecoder().decode(bytes));
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("Expected a JSON object.");
+    }
+    body = parsed as Input;
+  } catch (error) {
+    if (error instanceof RangeError) {
+      return NextResponse.json({ error: "Başvuru verisi çok büyük." }, { status: 413 });
+    }
+    return NextResponse.json({ error: "Geçersiz başvuru verisi." }, { status: 400 });
+  }
 
   if (textValue(body.website, 200)) {
     return NextResponse.json({ ok: true, message: "Başvuru alındı." }, { status: 202 });
@@ -95,7 +130,7 @@ export async function POST(request: NextRequest) {
   const description = textValue(body.description, 5000);
   const categories = new Set(["women", "men", "unisex", "accessories", "lifestyle"]);
 
-  if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     return NextResponse.json({ error: "Geçerli bir e-posta adresi gir." }, { status: 400 });
   }
   if (!categories.has(category)) return NextResponse.json({ error: "Tasarım kategorisi geçersiz." }, { status: 400 });
