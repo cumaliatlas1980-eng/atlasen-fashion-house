@@ -233,7 +233,7 @@ export default function HomePage() {
 
       <section className="store-journal-strip" id="journal">
         <div><p className="store-eyebrow">NOTES FROM THE HOUSE</p><h2>Bir fikrin<br /><em>form kazanması.</em></h2></div>
-        <div><p>Tasarım yaklaşımı, malzeme araştırması ve numune geliştirme sürecini Journal üzerinden takip et.</p><Link className="store-text-link" href="/journal">JOURNAL'I KEŞFET <ArrowUpRight size={15} /></Link></div>
+        <div><p>Tasarım yaklaşımı, malzeme araştırması ve numune geliştirme sürecini Journal üzerinden takip et.</p><Link className="store-text-link" href="/journal">JOURNAL’I KEŞFET <ArrowUpRight size={15} /></Link></div>
       </section>
 
       <section className="store-newsletter-section" id="early-access">
