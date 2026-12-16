@@ -1,0 +1,35 @@
+{
+  "name": "atlasen-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": "24.x",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "build": "corepack pnpm@10.24.0 --filter @atlasen/database db:generate && corepack pnpm@10.24.0 exec turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @atlasen/database db:generate",
+    "db:migrate": "pnpm --filter @atlasen/database db:migrate",
+    "db:validate": "pnpm --filter @atlasen/database db:validate",
+    "test:domain": "pnpm --filter @atlasen/domain test",
+    "test:worker": "pnpm --filter @atlasen/worker test",
+    "setup:local": "bash SETUP-KIT/scripts/01-local-bootstrap.sh",
+    "db:deploy": "pnpm --filter @atlasen/database db:deploy",
+    "db:status": "pnpm --filter @atlasen/database db:status",
+    "verify:syntax": "node scripts/verify-source-syntax.cjs",
+    "verify:policy-only": "bash scripts/verify-policy-only.sh",
+    "audit:inventory": "node scripts/audit-project.cjs",
+    "env:check": "node scripts/check-env.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.2",
+    "turbo": "^2.5.6",
+    "typescript": "^6.0.0"
+  }
+}
