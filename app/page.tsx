@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
 
 type Product = { id:number; name:string; code:string; category:"WOMEN"|"UNISEX"; type:string; price:number; color:string; fit:string; label:string; image:string; detail:string };
@@ -17,7 +17,9 @@ const products:Product[] = [
 const money=(n:number)=>new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY",maximumFractionDigits:0}).format(n);
 export default function HomePage(){
  const [category,setCategory]=useState("ALL"); const [query,setQuery]=useState(""); const [cart,setCart]=useState<{product:Product;size:string;qty:number}[]>([]);
- const [cartOpen,setCartOpen]=useState(false); const [quick,setQuick]=useState<Product|null>(null); const [size,setSize]=useState("M"); const [mobileMenu,setMobileMenu]=useState(false); const [saved,setSaved]=useState<number[]>([]); const [notice,setNotice]=useState("");
+ const [cartOpen,setCartOpen]=useState(false); const [quick,setQuick]=useState<Product|null>(null); const [size,setSize]=useState("M"); const [mobileMenu,setMobileMenu]=useState(false); const [saved,setSaved]=useState<number[]>([]); const [notice,setNotice]=useState(""); const [hydrated,setHydrated]=useState(false);
+ useEffect(()=>{try{const rawCart=localStorage.getItem("atlasen-cart-v1");const rawSaved=localStorage.getItem("atlasen-saved-v1");if(rawCart)setCart(JSON.parse(rawCart));if(rawSaved)setSaved(JSON.parse(rawSaved));}catch{localStorage.removeItem("atlasen-cart-v1");localStorage.removeItem("atlasen-saved-v1");}setHydrated(true);},[]);
+ useEffect(()=>{if(!hydrated)return;localStorage.setItem("atlasen-cart-v1",JSON.stringify(cart));localStorage.setItem("atlasen-saved-v1",JSON.stringify(saved));},[cart,saved,hydrated]);
  const filtered=useMemo(()=>products.filter(p=>(category==="ALL"||p.category===category||p.type===category)&&((p.name+" "+p.type+" "+p.color).toLowerCase().includes(query.toLowerCase()))),[category,query]);
  const count=cart.reduce((n,x)=>n+x.qty,0); const total=cart.reduce((n,x)=>n+x.product.price*x.qty,0);
  function add(product:Product,selectedSize:string){setCart(old=>{const found=old.find(x=>x.product.id===product.id&&x.size===selectedSize);return found?old.map(x=>x===found?{...x,qty:x.qty+1}:x):[...old,{product,size:selectedSize,qty:1}]});setNotice(product.name+" added to your bag");setCartOpen(true);setQuick(null)}
