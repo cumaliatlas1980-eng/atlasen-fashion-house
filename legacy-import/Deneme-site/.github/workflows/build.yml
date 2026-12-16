@@ -1,0 +1,38 @@
+name: ATLASEN build validation
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  production-build:
+    name: TypeScript and Next.js production build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download exact commit source archive
+        run: |
+          echo "Building commit: $GITHUB_SHA"
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://codeload.github.com/cumaliatlas1980-eng/Deneme-site/zip/$GITHUB_SHA" \
+            --output source.zip
+          unzip -q source.zip -d source
+          SOURCE_DIR="$(find source -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -f "$SOURCE_DIR/package.json"
+          echo "SOURCE_DIR=$SOURCE_DIR" >> "$GITHUB_ENV"
+
+      - name: Install dependencies
+        working-directory: ${{ env.SOURCE_DIR }}
+        run: npm install --no-audit --no-fund
+
+      - name: Build production application
+        working-directory: ${{ env.SOURCE_DIR }}
+        run: npm run build
