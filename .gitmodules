@@ -1,7 +1,7 @@
 [submodule "legacy/Atlasen1"]
 	path = legacy/Atlasen1
 	url = https://github.com/cumaliatlas1980-eng/Atlasen1.git
-[ submodule "legacy/Atlasen" ]
+[submodule "legacy/Atlasen"]
 	path = legacy/Atlasen
 	url = https://github.com/cumaliatlas1980-eng/Atlasen.git
 [submodule "legacy/Deneme-site"]
