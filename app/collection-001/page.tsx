@@ -1,12 +1,20 @@
 import Link from "next/link";
-import { products } from "../lib/products";
+import { products as fallbackProducts } from "../lib/products";
+import { getLiveCatalog } from "../lib/catalog";
 
 export const metadata = {
   title: "Collection 001 — The Art of Contrast | ATLASEN",
   description: "ATLASEN ilk koleksiyonundaki kadın ve unisex tasarım konseptleri."
 };
 
-export default function CollectionPage() {
+export default async function CollectionPage() {
+  let products = fallbackProducts;
+  try {
+    const liveProducts = await getLiveCatalog({ limit: 60 });
+    if (liveProducts.length > 0) products = liveProducts;
+  } catch {
+    // Keep the static Collection 001 snapshot available if the read-only catalogue is offline.
+  }
   return (
     <main className="editorial-page">
       <header className="site-header"><Link className="brand" href="/">ATLASEN<span>®</span></Link><nav className="main-nav"><Link href="/#shop">MAĞAZA</Link><Link href="/journal">JOURNAL</Link><Link href="/size-guide">BEDEN REHBERİ</Link></nav><Link className="header-link" href="/#early-access">PRIVATE ACCESS ↗</Link></header>

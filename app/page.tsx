@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowDownRight, ArrowRight, ArrowUpRight, Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { products, type AtlasenProduct } from "./lib/products";
+import { products as fallbackProducts, type AtlasenProduct } from "./lib/products";
 import NewsletterSignup from "./components/NewsletterSignup";
 
 type Filter = "ALL" | "WOMENSWEAR" | "UNISEX";
@@ -15,6 +15,7 @@ const filters: { label: string; value: Filter }[] = [
 export default function HomePage() {
   const [filter, setFilter] = useState<Filter>("ALL");
   const [query, setQuery] = useState("");
+  const [catalogProducts, setCatalogProducts] = useState<AtlasenProduct[]>(fallbackProducts);
   const [saved, setSaved] = useState<string[]>([]);
   const [savedOpen, setSavedOpen] = useState(false);
   const [bagOpen, setBagOpen] = useState(false);
@@ -36,6 +37,22 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/catalog", { cache: "no-store", signal: controller.signal })
+      .then(async (response) => {
+        if (!response.ok) return null;
+        return response.json() as Promise<{ items?: AtlasenProduct[] }>;
+      })
+      .then((payload) => {
+        if (payload && Array.isArray(payload.items) && payload.items.length > 0) setCatalogProducts(payload.items);
+      })
+      .catch(() => {
+        // Keep the local catalogue snapshot if PostgreSQL is temporarily unavailable.
+      });
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
     if (ready) window.localStorage.setItem("atlasen-saved-v1", JSON.stringify(saved));
   }, [saved, ready]);
 
@@ -54,15 +71,15 @@ export default function HomePage() {
 
   const visibleProducts = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("tr-TR");
-    return products.filter((product) => {
+    return catalogProducts.filter((product) => {
       const categoryMatch = filter === "ALL" || product.category === filter;
       const haystack = [product.name, product.code, product.category, product.summary, product.story, product.fitTarget]
         .join(" ").toLocaleLowerCase("tr-TR");
       return categoryMatch && (!needle || haystack.includes(needle));
     });
-  }, [filter, query]);
+  }, [filter, query, catalogProducts]);
 
-  const savedProducts = products.filter((product) => saved.includes(product.slug));
+  const savedProducts = catalogProducts.filter((product) => saved.includes(product.slug));
 
   function toggleSaved(slug: string) {
     setSaved((current) => current.includes(slug) ? current.filter((item) => item !== slug) : [...current, slug]);

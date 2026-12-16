@@ -2,8 +2,19 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getProduct, products } from "../../lib/products";
+import { getLiveProduct } from "../../lib/catalog";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+async function resolveProduct(slug: string) {
+  try {
+    const liveProduct = await getLiveProduct(slug);
+    if (liveProduct) return liveProduct;
+  } catch {
+    // Static catalogue fallback keeps pages available during a database outage or local build.
+  }
+  return getProduct(slug);
+}
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -11,14 +22,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await resolveProduct(slug);
   if (!product) return { title: "Tasarım bulunamadı | ATLASEN" };
   return { title: product.name + " — ATLASEN", description: product.summary };
 }
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await resolveProduct(slug);
   if (!product) notFound();
 
   return (
