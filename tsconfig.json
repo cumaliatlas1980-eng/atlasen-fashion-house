@@ -39,6 +39,7 @@
     "legacy",
     "legacy-import",
     "legacy-mirror",
-    "legacy-archives"
+    "legacy-archives",
+    "legacy-branches"
   ]
 }
