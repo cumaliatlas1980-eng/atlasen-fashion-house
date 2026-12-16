@@ -1,27 +1,25 @@
-# ATLASEN build status
+# ATLASEN — Build status
 
-## Current implementation
-- Next.js 15 / React 19 / TypeScript application.
-- Responsive fashion storefront landing page.
-- Collection 001 product catalogue with category filters and search.
-- Product quick-view modal, size selection, favourites and client-side cart drawer.
-- Cart quantity controls and free-shipping threshold indicator.
-- Editorial brand story, service highlights and newsletter UI.
+Updated: 2026-12-16
 
-## Not yet connected
-- Payment provider and real checkout.
-- Inventory database and order management.
-- Shipping label / tracking provider.
-- Customer authentication and account area.
-- Transactional email and consent-managed marketing automation.
-- Production product photography (current catalogue imagery uses remote editorial image URLs).
-- Verified legal policy content and business-specific company details.
+## Delivered in this iteration
+- Rebuilt storefront around Collection 001 design records inspected in Neon.
+- Removed sample TRY pricing and invented stock levels.
+- Added individual product development pages, Collection 001 overview, size/fit page and Journal.
+- Added five original AI campaign/product concept images, labelled as concepts rather than production photography.
+- Matched the brand book palette and typography direction.
+- Added a Klaviyo double-opt-in pre-launch signup form.
+- Added consent-aware PostHog web/product analytics and HubSpot marketing tracking.
+- Cookie choices dispatch consent updates to integrations.
+- Added integration setup documentation.
 
-## Deployment
-- GitHub repository: https://github.com/cumaliatlas1980-eng/atlasen-fashion-house
-- Vercel project: atlasen-fashion-house
-- Production deployment is triggered by pushes to main. Verify the current commit's deployment status in Vercel before treating it as live.
+## Not yet production commerce
+Products remain in concept/development status. There are no confirmed sale prices, live inventory, checkout, payment, shipment, refund or customer account workflows. The site collects a voluntary pre-launch email subscription but does not accept orders.
 
-## Quality gates
-- GitHub Actions runs TypeScript checking and a production build on pushes and pull requests.
-- No secrets or payment credentials belong in source control.
+## Remaining build sequence
+1. Provision read-only Neon connection and add live catalogue reads.
+2. Build authenticated admin shell with RBAC/MFA and audit logging.
+3. Complete sample, grading, product content, pricing and supplier data.
+4. Select payment and shipping providers and implement idempotent checkout and webhooks.
+5. Complete returns, tax, privacy, distance-sale and consumer disclosure content.
+6. Test mobile, accessibility, performance, SEO, consent behavior, security and restore procedures.
