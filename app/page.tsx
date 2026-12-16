@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, ChevronDown, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
+import { ArrowDownRight, ArrowRight, ArrowUpRight, Check, Heart, Menu, Minus, Plus, Search, ShoppingBag, X } from "lucide-react";
 
 type Product = { id:number; name:string; code:string; category:"WOMEN"|"UNISEX"; type:string; price:number; color:string; fit:string; label:string; image:string; detail:string };
 const products:Product[] = [
