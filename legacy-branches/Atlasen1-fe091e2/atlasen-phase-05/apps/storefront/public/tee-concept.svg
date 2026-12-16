@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" role="img" aria-labelledby="title desc">
+<title id="title">ATLASEN Star Map Heavy Tee concept</title>
+<desc id="desc">Premium black boxy t-shirt design concept with a restrained silver constellation graphic.</desc>
+<defs>
+  <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5dfd3"/><stop offset="1" stop-color="#c9c1b3"/></linearGradient>
+  <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c3d36"/><stop offset=".52" stop-color="#22231f"/><stop offset="1" stop-color="#181915"/></linearGradient>
+  <linearGradient id="seam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c998d" stop-opacity=".34"/><stop offset="1" stop-color="#9c998d" stop-opacity=".08"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="17"/></filter>
+  <pattern id="grain" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="2" r=".55" fill="#fff" opacity=".15"/><circle cx="6.5" cy="7" r=".4" fill="#4c4d43" opacity=".2"/></pattern>
+</defs>
+<rect width="600" height="750" fill="url(#stone)"/>
+<path d="M44 115H556M44 636H556" stroke="#8b8579" stroke-opacity=".28"/>
+<path d="M65 140V610M535 140V610" stroke="#8b8579" stroke-opacity=".16"/>
+<circle cx="478" cy="147" r="76" fill="none" stroke="#8b8579" stroke-opacity=".15"/>
+<circle cx="478" cy="147" r="55" fill="none" stroke="#8b8579" stroke-opacity=".12"/>
+<ellipse cx="300" cy="635" rx="176" ry="32" fill="#3c3932" opacity=".22" filter="url(#shadow)"/>
+<path d="M225 119 266 104Q300 138 334 104L375 119 454 157 510 230 444 290 405 257 405 607Q300 630 195 607L195 257 156 290 90 230 146 157Z" fill="url(#fabric)" stroke="#11120f" stroke-width="3" stroke-linejoin="round"/>
+<path d="M225 119Q235 176 300 176Q365 176 375 119" fill="none" stroke="#77776d" stroke-opacity=".8" stroke-width="8"/>
+<path d="M233 120Q243 166 300 166Q357 166 367 120" fill="none" stroke="#12130f" stroke-width="5"/>
+<path d="M196 258 224 276 224 602M404 258 376 276 376 602" fill="none" stroke="url(#seam)" stroke-width="2"/>
+<path d="M152 164 192 233 159 262M448 164 408 233 441 262" fill="none" stroke="#8e8b80" stroke-opacity=".18" stroke-width="2"/>
+<path d="M206 602Q300 621 394 602" fill="none" stroke="#9b988b" stroke-opacity=".24" stroke-width="2"/>
+<rect x="287" y="188" width="26" height="5" rx="2.5" fill="#8f8a7f" opacity=".65"/>
+<g fill="none" stroke="#c9c6b9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity=".88">
+  <path d="M252 294 297 266 342 292 320 336 270 344 252 294Z"/>
+  <path d="M297 266 307 309 342 292M270 344 307 309 320 336"/>
+  <path d="M307 309 357 365 331 402 284 386 270 344"/>
+  <path d="M252 294 223 267M342 292 370 263M357 365 390 375M284 386 260 419"/>
+</g>
+<g fill="#ddd9ce">
+  <circle cx="252" cy="294" r="4"/><circle cx="297" cy="266" r="3.4"/><circle cx="342" cy="292" r="4.2"/>
+  <circle cx="320" cy="336" r="3"/><circle cx="270" cy="344" r="3.6"/><circle cx="307" cy="309" r="4.4"/>
+  <circle cx="357" cy="365" r="3.8"/><circle cx="331" cy="402" r="3"/><circle cx="284" cy="386" r="3.8"/>
+  <circle cx="223" cy="267" r="2.2"/><circle cx="370" cy="263" r="2.2"/><circle cx="390" cy="375" r="2.2"/><circle cx="260" cy="419" r="2.2"/>
+</g>
+<g fill="#8b5154">
+  <path d="M307 296 310 304 319 307 310 310 307 319 304 310 295 307 304 304Z"/>
+</g>
+<g fill="#e4dfd3" opacity=".8">
+  <path d="M225 330 227 336 233 338 227 340 225 346 223 340 217 338 223 336Z"/>
+  <path d="M370 326 372 332 378 334 372 336 370 342 368 336 362 334 368 332Z"/>
+  <path d="M346 425 348 431 354 433 348 435 346 441 344 435 338 433 344 431Z"/>
+</g>
+<rect width="600" height="750" fill="url(#grain)" opacity=".46"/>
+<text x="54" y="687" font-family="Arial,sans-serif" font-size="10" letter-spacing="3" fill="#615d53">ATLASEN / DESIGN CONCEPT 002</text>
+<text x="546" y="687" text-anchor="end" font-family="Georgia,serif" font-style="italic" font-size="24" fill="#6d3f43">A.</text>
+</svg>

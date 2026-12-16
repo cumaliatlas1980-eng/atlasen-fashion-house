@@ -1,0 +1,42 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "storefront": {
+      "root": "apps/storefront",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "api",
+          "format": "url",
+          "env": "API_INTERNAL_URL"
+        }
+      ],
+      "installCommand": "cd ../.. && corepack pnpm@10.24.0 install --no-frozen-lockfile"
+    },
+    "admin": {
+      "root": "apps/admin",
+      "framework": "nextjs",
+      "installCommand": "cd ../.. && corepack pnpm@10.24.0 install --no-frozen-lockfile"
+    },
+    "api": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "apps/api/Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "storefront"
+      }
+    }
+  ]
+}
