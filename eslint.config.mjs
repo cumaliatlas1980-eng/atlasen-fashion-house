@@ -6,6 +6,6 @@ const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta
 
 export default [
   // Archived project snapshots are preserved for migration/reference, not linted as active app code.
-  { ignores: ["legacy-import/**", "legacy-mirror/**"] },
+  { ignores: ["legacy-import/**", "legacy-mirror/**", "legacy-branches/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript")
 ];
