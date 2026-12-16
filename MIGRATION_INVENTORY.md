@@ -41,6 +41,16 @@ The two distinct Atlasen1 source revisions used by existing Vercel deployments w
 
 All 42 branch-difference files matched their source blob SHAs after copying.
 
+
+## Existing Vercel project mapping
+
+- `atlasen1` → GitHub `Atlasen1`; its latest inspected deployment used commit `75c7180f1f8db5dce8669b1c90d7c1ab5e02442d536d2b5475ebf0919b83f7e7`.
+- `atlasen1-atlasen-phase-05` → GitHub `Atlasen1`; its latest inspected deployment used commit `fe091e276bdb1c2314d5b18960afb0a78ef1acbf6d240645bd28e1815dfc095a`.
+- `atlasen-studio` → GitHub `Deneme-site`; the deployed commit matches the pinned `Deneme-site` snapshot.
+- `heyareak` → GitHub `Heyareak`; its ZIP archive is byte-identical to the preserved Phase 05 ZIP.
+
+The old Vercel projects have not been deleted. Their environment-variable configurations were inspected by variable name only. Database URLs, session secrets, and blob-storage tokens were not copied into the new project because they need to be deliberately mapped to the final application architecture; the original values remain in the old projects for now.
+
 ## Deletion decision
 
 Do not delete any source GitHub repository or old Vercel project until the remaining files and assets have been independently copied, integrity-checked, and the destination has been tested.
