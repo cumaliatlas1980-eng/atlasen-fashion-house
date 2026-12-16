@@ -229,7 +229,7 @@ export async function POST(request: NextRequest) {
   const submissionCode = "DS-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + randomUUID().slice(0, 8).toUpperCase();
   const sql = neon(databaseUrl);
   try {
-    const rows = await sql\`
+    const rows = await sql`
       INSERT INTO public.designer_submissions (
         submission_code, designer_name, contact_email, contact_phone, title, description,
         category, reference_assets, ai_screening_status, ai_screening_score, ai_screening_notes,
@@ -242,7 +242,7 @@ export async function POST(request: NextRequest) {
         ${rightsVersion}, now(), ${proposedRetailMinor}, 'TRY'
       )
       RETURNING id, submission_code, created_at, human_review_status::text AS review_status, ai_screening_status
-    \`;
+    `;
     const saved = rows[0] as { submission_code: string; ai_screening_status: string } | undefined;
     if (!saved) throw new Error("Submission insert returned no record.");
     return NextResponse.json({
