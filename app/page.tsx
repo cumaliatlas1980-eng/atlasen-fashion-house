@@ -110,6 +110,7 @@ export default function HomePage() {
           <Link href="#the-house" onClick={closeMobileMenu}>MARKA</Link>
           <Link href="/journal" onClick={closeMobileMenu}>JOURNAL</Link>
           <Link href="/size-guide" onClick={closeMobileMenu}>BEDEN REHBERİ</Link>
+          <Link href="/designers" onClick={closeMobileMenu}>DESIGNER STUDIO</Link>
         </nav>
         <div className="store-header-actions">
           <label className="store-search">
@@ -261,7 +262,7 @@ export default function HomePage() {
       <footer className="store-footer">
         <div className="store-footer-main">
           <Link className="store-brand store-footer-brand" href="/">ATLASEN<span>®</span><small>FASHION HOUSE</small></Link>
-          <div><b>KOLEKSİYON</b><Link href="#shop">Collection 001</Link><Link href="/size-guide">Beden rehberi</Link><Link href="/journal">Journal</Link></div>
+          <div><b>KOLEKSİYON</b><Link href="#shop">Collection 001</Link><Link href="/size-guide">Beden rehberi</Link><Link href="/journal">Journal</Link><Link href="/designers">Designer Studio</Link></div>
           <div><b>ATLASEN</b><Link href="#the-house">Marka yaklaşımı</Link><Link href="#early-access">Private access</Link><Link href="/privacy">Gizlilik ve çerezler</Link></div>
           <div><b>İLETİŞİM</b><a href="mailto:studio@atlasen.com">studio@atlasen.com</a><span>İstanbul / Her yer</span></div>
         </div>
