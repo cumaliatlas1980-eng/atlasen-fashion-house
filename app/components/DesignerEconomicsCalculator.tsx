@@ -11,7 +11,7 @@ export default function DesignerEconomicsCalculator() {
   },[retail,production,shipping,houseRate,operationsRate]);
   return <section className="designer-calculator" aria-labelledby="designer-calculator-title">
     <div className="designer-calc-head"><div><p className="designer-eyebrow">TRANSPARENT ECONOMICS / EXAMPLE</p><h2 id="designer-calculator-title">Bir tasarımın<br/><em>kazanç hesabı.</em></h2></div><span>TRY / ILLUSTRATIVE ONLY</span></div>
-    <p className="designer-calc-intro">Bu araç örnek varsayımlarla çalışır. Henüz ATLASEN'in onaylanmış üretim, kargo veya komisyon tarifesi değildir. Gerçek teklif, üretim ve tedarik maliyetleri doğrulandıktan sonra hazırlanır.</p>
+    <p className="designer-calc-intro">Bu araç örnek varsayımlarla çalışır. Henüz ATLASEN’in onaylanmış üretim, kargo veya komisyon tarifesi değildir. Gerçek teklif, üretim ve tedarik maliyetleri doğrulandıktan sonra hazırlanır.</p>
     <div className="designer-calc-grid">
       <label>Önerilen satış fiyatı (₺)<input type="number" min="0" value={retail} onChange={e=>setRetail(e.target.value)}/></label>
       <label>Tahmini üretim maliyeti (₺)<input type="number" min="0" value={production} onChange={e=>setProduction(e.target.value)}/></label>
