@@ -32,6 +32,15 @@ This is a staged preservation, not a complete Git-history mirror. The full Atlas
 
 Actual secret files and private keys must not be copied. Safe example templates such as `.env.example` are retained.
 
+## Additional Atlasen1 deployment branch snapshots
+
+The two distinct Atlasen1 source revisions used by existing Vercel deployments were also compared against the pinned main snapshot. Their differing files were copied into separate folders and verified by Git blob SHA:
+
+- `legacy-branches/Atlasen1-75c7180/` — 12 changed files from commit `75c7180f1f8db5dce8669b1c90d7c1ab5e02442d536d2b5475ebf0919b83f7e7` (the `atlasen1` Vercel deployment revision).
+- `legacy-branches/Atlasen1-fe091e2/` — 30 changed/new files from commit `fe091e276bdb1c2314d5b18960afb0a78ef1acbf6d240645bd28e1815dfc095a` (the `atlasen1-atlasen-phase-05` Vercel deployment revision).
+
+All 42 branch-difference files matched their source blob SHAs after copying.
+
 ## Deletion decision
 
 Do not delete any source GitHub repository or old Vercel project until the remaining files and assets have been independently copied, integrity-checked, and the destination has been tested.
